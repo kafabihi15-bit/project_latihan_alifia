@@ -1,0 +1,62 @@
+{% extends "baseafifah.html" %}
+{% load static %}
+{% block content %}
+<!-- Main Content -->
+<div class="flex-1 p-6 transition-all duration-200 ease-in-out">
+    <!-- Mobile Header -->
+    <div class="md:hidden flex justify-between items-center bg-gray-800 text-white p-4">
+        <h1 class="text-xl font-bold">{{ judul }}</h1>
+        <button @click="isSidebarOpen = !isSidebarOpen" class="focus:outline-none">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+    
+    <!-- Main Header -->
+    <header class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-700">Welcome, Admin</h1>
+        <p class="text-gray-600">Manage your dashboard, users, and settings.</p>
+    </header>
+
+    <!-- Dashboard Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white shadow rounded-lg p-6">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-blue-600 text-white">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-700">Total Berita</h3>
+                    <p class="text-sm text-gray-500">{{ berita }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white shadow rounded-lg p-6">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-yellow-600 text-white">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-700">Total Galeri</h3>
+                    <p class="text-sm text-gray-500">{{ galeri }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white shadow rounded-lg p-6">
+            <div class="flex items-center">
+                <div class="p-3 rounded-full bg-red-600 text-white">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-gray-700">Total Slide</h3>
+                    <p class="text-sm text-gray-500">{{ slide }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

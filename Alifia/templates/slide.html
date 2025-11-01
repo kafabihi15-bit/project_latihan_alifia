@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mx-auto px-6 py-12 mt-12">
+    <h2 class="text-3xl font-extrabold text-center mb-10 text-gradient bg-gradient-to-r from-green-400 to-blue-600 bg-clip-text text-transparent">
+        Slider StadyBi
+    </h2>
+
+    <!-- Slider Container -->
+    <div class="swiper-container rounded-lg shadow-2xl border border-gray-300">
+        <div class="swiper-wrapper">
+            <!-- Slides Loop -->
+            {% for row in slide %}
+            <div class="swiper-slide flex flex-col items-center justify-center bg-white p-6 rounded-lg">
+                <img src="{{ row.gambar_slide.url }}" alt="{{ row.teks_awal }} {{ row.teks_dua }} {{ row.teks_tiga }}" class="w-full h-72 object-cover rounded-lg mb-6 shadow-lg">
+
+                <div class="text-center">
+                    <!-- Enhanced teks_awal with shadow and gradient -->
+                    <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-600 mb-4 shadow-lg animate__animated animate__fadeIn animate__delay-1s">{{ row.teks_awal }}</h3>
+                    
+                    <!-- Smaller font for teks_dua -->
+                    <p class="text-lg font-extrabold text-gray-800 tracking-wide mb-4 animate__animated animate__fadeIn animate__delay-2s">{{ row.teks_dua }}</p>
+                    
+                    <!-- Smaller font for teks_tiga -->
+                    <p class="text-base font-extrabold text-gray-800 tracking-wide mb-4 animate__animated animate__fadeIn animate__delay-3s">{{ row.teks_tiga }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="swiper-button-next bg-gradient-to-r from-green-400 to-blue-600 text-white rounded-full p-4 shadow-lg hover:scale-110 transform transition-transform"></div>
+        <div class="swiper-button-prev bg-gradient-to-r from-blue-600 to-green-400 text-white rounded-full p-4 shadow-lg hover:scale-110 transform transition-transform"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+
+<!-- Add Swiper.js -->
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"></script>
+<script>
+    const swiper = new Swiper('.swiper-container', {
+        loop: true,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        autoplay: {
+            delay: 5000,
+        },
+    });
+</script>
+{% endblock content %}

@@ -1,0 +1,19 @@
+<ul class="hidden md:flex space-x-6">
+    <li><a href="{% url "home" %}" class="hover:text-green-300 font-bold">Beranda</a></li>
+
+    <li><a href="{% url "news" %}" class="hover:text-green-300 font-bold"">Berita</a></li>
+
+    <li><a href="{% url "galery" %}" class="hover:text-green-300 font-bold">Galleri</a></li>
+    
+    <li><a href="{% url "slide" %}" class="hover:text-green-300 font-bold">Slide</a></li>
+    
+    <li><a href="" class="hover:text-green-300 font-bold">Kontak</a></li>
+   
+    {% if user.is_authenticated %}
+        <li><a href="{% url 'logoutPage' %}" class="hover:text-green-300 font-bold">LogOut</a></li>
+        <li><a><i class="fa fa-user"></i> Hai, <b> {{ request.user }}</b> </a> </li>
+    {% else %}
+        <li><a href="{% url 'login' %}" class="hover:text-green-300 font-bold">Login</a></li>
+    {% endif %}
+    
+</ul>

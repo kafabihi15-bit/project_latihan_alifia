@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <h2 class="text-3xl font-bold text-center mb-8 text-green-700">Galeri StadyBi</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Gambar 1 -->
+        
+            {% for row in galeri %}
+            <div class="relative">
+                
+            <img src="{{ row.gambar_galeri.url }}" alt="{{ row.nama_galeri }}" class="w-full h-64 object-cover rounded-lg shadow-lg">
+            <div
+                class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 hover:opacity-100 transition duration-300">
+                <p class="text-white text-lg font-bold">{{ row.nama_galeri }}</p>
+            </div>
+        </div>
+
+            {% endfor %}
+            
+        
+
+        
+
+        
+
+        
+
+        
+        </div>
+
+    </div>
+</div>
+{% endblock content %}
+

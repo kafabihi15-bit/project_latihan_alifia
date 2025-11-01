@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+    <div class="container mx-auto p-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Artikel Berita -->
+        <div class="md:col-span-2 space-y-6">
+            <!-- Berita 1 -->
+
+            {% for row in berita  %}
+            <div class="bg-white p-4 rounded-lg shadow-md">
+                <img src="{{ row.gambar_berita.url }}" alt="Gambar Berita 1" class="w-full h-48 object-cover rounded-lg mb-4">
+                <p class="text-xl font-bold mb-2">{{ row.isi_berita|safe|truncatechars:200 }}</p>
+                <a href="" class="text-blue-600 hover:underline">Baca Selengkapnya</a>
+            </div>
+            
+            {% endfor %}
+             
+            
+
+            
+
+        
+
+            <!-- Tombol Selengkapnya -->
+            <div class="text-center mt-8">
+                <a href="semua-berita.html"
+                    class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">Selengkapnya</a>
+            </div>
+        </div>
+
+        <!-- Side Section: Iklan -->
+        <aside class="bg-white p-4 rounded-lg shadow-md">
+            <h2 class="text-xl font-bold mb-4">Kategori</h2>
+            <div class="space-y-4">
+                {% for row in kategori %}
+                <div class="p-4 bg-gray-100 rounded-lg text-center">
+                    <p>{{ row.nama }}</p>
+                </div>
+                {% endfor %}
+                
+                
+            </div>
+        </aside>
+    </div>
+{% endblock content %}
+
+
+
+   

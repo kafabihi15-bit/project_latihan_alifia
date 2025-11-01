@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id" x-data="{ open: false, heroText: 'Selamat Datang di PMII UNUJA' }"
+    x-init="setTimeout(() => heroText = 'Mari Melangkah Bersama', 3000)">
+
+<head>
+    <meta charset=" UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ judul }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.12.0/dist/cdn.min.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href=" {% static 'style.css' %}">
+</head>
+
+<body class="font-sans bg-gray-100">
+
+    <!-- Navbar -->
+    <nav class="bg-white py-6 shadow-lg fixed top-0 left-0 w-full z-50 border-b-2 border-green-600">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-green-600 text-2xl font-bold">StudyBi</a>
+            
+
+            <!-- Menu untuk Desktop -->
+            {% include "navbar.html" %}
+
+            <!-- Tombol Hamburger untuk Mobile -->
+            <button class="md:hidden" @click="open = !open">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div x-show="open" class="md:hidden bg-green-700">
+            {% include "mobilenavbar.html" %}
+        </div>
+    </nav>
+
+    <!-- Tambahan Margin untuk Konten -->
+    <div class="pt-20"></div>
+
+    {% block content %}
+    
+    {% endblock content %}
+
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white py-8">
+        <div class="main-content">
+            <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left">
+                <div>
+                    <h5 class="font-bold text-lg mb-4">StadyBi</h5>
+                    <p>Platform belajar interaktif untuk pelajar SMA.</p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-lg mb-4">Kontak</h5>
+                    <p>Email: info@stadybi.org</p>
+                    <p>Telepon: +62 123 456 789</p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-lg mb-4">Media Sosial</h5>
+                    <ul class="flex justify-center md:justify-start space-x-4">
+                        <li><a href="https://www.facebook.com/stadybi/?locale=id_ID"
+                                class="hover:text-gray-400">Facebook</a></li>
+                        <li><a href="https://www.instagram.com/stadybi/" class="hover:text-gray-400">Instagram</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-lg mb-4">Hak Cipta</h5>
+                    <p>&copy; 2025 StadyBi. Semua Hak Dilindungi.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

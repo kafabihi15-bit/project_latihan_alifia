@@ -1,0 +1,35 @@
+<nav class="space-y-4"> 
+    <a href="{% url 'berandaafifah' %}" 
+       class="flex items-center space-x-3 p-2 rounded-lg {% if menu == 'beranda' %}bg-gray-700{% endif %} hover:bg-gray-700 transition">
+        <i class="fas fa-tachometer-alt"></i>
+        <span class="{% if menu == 'beranda' %}font-semibold{% endif %}">Dashboard</span>
+    </a>
+
+    <a href="{% url 'kategoriafifah' %}" 
+       class="flex items-center space-x-3 p-2 rounded-lg {% if menu == 'kategori' %}bg-gray-700{% endif %} hover:bg-gray-700 transition">
+        <i class="fas fa-calendar"></i>
+        <span class="{% if menu == 'kategori' %}font-semibold{% endif %}">Kategori</span>
+    </a>
+
+    <a href="{% url 'beritaafifah' %}" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-700 transition {% if menu == 'berita' %}bg-gray-700{% endif %} hover:bg-gray-700 transition">
+        <i class="fas fa-newspaper"></i>
+        <span class="{% if menu == 'berita' %}font-semibold{% endif %}">Berita</span>
+    </a>
+
+    <a href="{% url "galeriafifah" %}"
+       class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-700 transition">
+        <i class="fas fa-file-image"></i>
+        <span>Galeri</span>
+    </a>
+
+    <a href="{% url "slideafifah" %}" 
+       class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-700 transition">
+        <i class="fas fa-sliders"></i>
+        <span>Slide</span>
+    </a>
+
+    <a href="{% url 'logoutPage' %}" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-700 transition">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+    </a>
+</nav>

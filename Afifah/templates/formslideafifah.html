@@ -1,0 +1,41 @@
+{% extends "baseafifah.html" %}
+{% load static %}
+{% block content %}
+<div class="flex-1 p-6 transition-all duration-200 ease-in-out">
+    <header class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-700">Tambah Slide</h1>
+    </header>
+    <div class="bg-white shadow rounded-lg p-6">
+        <form action="" method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label for="id_nama" class="block text-gray-700 font-bold mb-2">Teks Awal:</label>
+                {{ form.teks_awal }}
+            </div>
+
+            
+            <div class="mb-4">
+                <label for="id_banner_satu" class="block text-gray-700 font-bold mb-2">Teks Dua:</label>
+                {{ form.teks_dua }}
+            </div>
+            <div class="mb-4">
+                <label for="id_banner_dua" class="block text-gray-700 font-bold mb-2">Teks Tiga:</label>
+                {{ form.teks_tiga }}
+            </div>
+            <div class="mb-4">
+                <label for="id_banner_satu" class="block text-gray-700 font-bold mb-2">Gambar Slide:</label>
+                {{ form.gambar_slide }}
+            </div>
+            <div class="mb-4 flex items-center">
+                <label for="id_aktif" class="text-gray-700 font-bold mr-4">Status Aktif:</label>
+                {{ form.aktif }}
+            </div>
+            <div class="flex justify-end">
+                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                    Simpan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}
